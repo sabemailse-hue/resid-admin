@@ -1,0 +1,70 @@
+backend:
+  name: git-gateway
+local_backend: false
+media_folder: "static/uploads"
+public_folder: "/uploads"
+collections:
+  - name: "data"
+    label: "Données ReSID"
+    files:
+      - file: "data/works.json"
+        label: "Plannings travaux"
+        name: "works"
+        format: json
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: list
+            fields:
+              - { label: "Bâtiment", name: "building", widget: "string" }
+              - { label: "Entrée", name: "entrance", widget: "string" }
+              - { label: "Étage", name: "floor", widget: "string" }
+              - { label: "Date (YYYY-MM-DD)", name: "date", widget: "string" }
+              - { label: "Début (HH:MM)", name: "start", widget: "string" }
+              - { label: "Fin (HH:MM)", name: "end", widget: "string" }
+              - { label: "Description", name: "desc", widget: "string" }
+      - file: "data/closures.json"
+        label: "Accès bloqués"
+        name: "closures"
+        format: json
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: list
+            fields:
+              - { label: "Bâtiment", name: "building", widget: "string" }
+              - { label: "Entrée", name: "entrance", widget: "string" }
+              - { label: "Étage", name: "floor", widget: "string" }
+              - { label: "Date (YYYY-MM-DD)", name: "date", widget: "string" }
+              - { label: "Début (HH:MM)", name: "start", widget: "string" }
+              - { label: "Fin (HH:MM)", name: "end", widget: "string" }
+              - { label: "Zone", name: "area", widget: "string" }
+              - { label: "Raison", name: "reason", widget: "string" }
+      - file: "data/slots.json"
+        label: "Créneaux RDV"
+        name: "slots"
+        format: json
+        fields:
+          - label: "Créneaux"
+            name: "items"
+            widget: list
+            fields:
+              - { label: "Date (YYYY-MM-DD)", name: "date", widget: "string" }
+              - label: "Heures"
+                name: "times"
+                widget: list
+                field: { label: "Heure (HH:MM)", name: "time", widget: "string" }
+      - file: "data/docs.json"
+        label: "Documents (PDF)"
+        name: "docs"
+        format: json
+        fields:
+          - label: "Documents"
+            name: "items"
+            widget: list
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Titre FR", name: "title_fr", widget: "string" }
+              - { label: "Titre EN", name: "title_en", widget: "string", required: false }
+              - { label: "URL PDF FR", name: "url_fr", widget: "string" }
+              - { label: "URL PDF EN", name: "url_en", widget: "string", required: false }

@@ -1,0 +1,5 @@
+
+/data/*
+  Access-Control-Allow-Origin: https://unique-sable-4991b7.netlify.app
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Cache-Control: no-store
